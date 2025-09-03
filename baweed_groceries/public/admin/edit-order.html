@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Edit Order - Baweed Groceries</title>
+        <link rel="stylesheet" href="../assets/css/styles.css">
+        <script defer src="../assets/js/edit-order.js"></script>
+        <style>
+            .edit-form {
+                max-width: 800px;
+                margin: 2rem auto;
+                padding: 2rem;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+            
+            .form-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: bold;
+                color: #374151;
+            }
+            
+            .form-group input, .form-group textarea {
+                width: 100%;
+                padding: 0.75rem;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                font-size: 1rem;
+            }
+            
+            .form-group textarea {
+                min-height: 100px;
+                resize: vertical;
+            }
+            
+            .button-group {
+                display: flex;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+            
+            .order-items {
+                background: #f9fafb;
+                padding: 1rem;
+                border-radius: 8px;
+                margin: 1rem 0;
+            }
+            
+            .order-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.5rem 0;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            
+            .order-item:last-child {
+                border-bottom: none;
+            }
+            
+            .order-total {
+                font-weight: bold;
+                font-size: 1.1rem;
+                text-align: right;
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 2px solid #e5e7eb;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="container nav">
+                <div><strong>Baweed Groceries - Edit Order</strong></div>
+                <nav>
+                    <a href="dashboard.html">← Back to Dashboard</a>
+                    <a href="../admin-login.html" onclick="logout()">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="edit-form">
+                <h1>Edit Order</h1>
+                <p class="small">Update order information and customer details</p>
+                
+                <form id="editOrderForm">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+                        <input type="text" id="customerName" name="full_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address</label>
+                        <input type="email" id="customerEmail" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="addressLine1">Address Line 1</label>
+                        <input type="text" id="addressLine1" name="address_line1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="addressLine2">Address Line 2 (Optional)</label>
+                        <input type="text" id="addressLine2" name="address_line2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postcode">Postcode</label>
+                        <input type="text" id="postcode" name="postcode" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country" required>
+                    </div>
+                    
+                    <div class="order-items">
+                        <h3>Order Items</h3>
+                        <div id="orderItemsList">
+                            <!-- Order items will be loaded here -->
+                        </div>
+                        <div class="order-total">
+                            Total: £<span id="orderTotal">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn primary">Update Order</button>
+                        <button type="button" class="btn" onclick="window.location.href='dashboard.html'">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="container">
+                <div class="grid" style="grid-template-columns:1.5fr 1fr 1fr;">
+                    <div>
+                        <strong>Baweed Groceries LTD - Admin</strong>
+                        <p class="small">Order Management System</p>
+                    </div>
+                    <div>
+                        <div class="small"><strong>Quick Actions</strong></div>
+                        <div class="small"><a href="dashboard.html">Dashboard</a></div>
+                    </div>
+                    <div>
+                        <div class="small"><strong>System</strong></div>
+                        <div class="small">© 2025 Baweed Groceries LTD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

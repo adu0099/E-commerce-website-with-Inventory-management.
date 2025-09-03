@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Admin Dashboard - Baweed Groceries</title>
+        <link rel="stylesheet" href="../assets/css/styles.css">
+        <script defer src="../assets/js/admin.js"></script>
+        <style>
+            .dashboard-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .stat-card {
+                background: var(--accent);
+                padding: 1rem;
+                border-radius: 12px;
+                text-align: center;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--primary);
+            }
+
+            .tab-content {
+                display: none;
+            }
+
+            .tab-content.active {
+                display: block;
+            }
+
+            .tab-buttons {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                border: 1px solid #d1d5db;
+                background: white;
+                cursor: pointer;
+            }
+
+            .tab-btn.active {
+                background: var(--primary);
+                color: white;
+            }
+
+            .product-details {
+                font-size: 0.9rem;
+                line-height: 1.4;
+            }
+
+            .product-details a {
+                color: var(--primary);
+                text-decoration: none;
+            }
+
+            .product-details a:hover {
+                text-decoration: underline;
+            }
+
+            .table td {
+                vertical-align: top;
+                padding: 0.75rem;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="container nav">
+                <div><strong>Baweed Groceries - Admin Dashboard</strong></div>
+                <nav>
+                    <a href="../index.html">View Site</a>
+                    <a href="../admin-login.html" onclick="logout()">Logout</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container" style="padding-top:1rem;">
+            <h1>Admin Dashboard</h1>
+
+            <!-- Stats Overview -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProducts">-</div>
+                    <div>Total Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalOrders">-</div>
+                    <div>Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSuppliers">-</div>
+                    <div>Suppliers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="lowStock">-</div>
+                    <div>Low Stock Items</div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('inventory')">Inventory</button>
+                <button class="tab-btn" onclick="showTab('products')">Products</button>
+                <button class="tab-btn" onclick="showTab('suppliers')">Suppliers</button>
+                <button class="tab-btn" onclick="showTab('orders')">Orders</button>
+            </div>
+
+            <!-- Inventory Tab -->
+            <div id="inventory" class="tab-content active">
+                <h2>Inventory Management</h2>
+                <div id="inventoryList"></div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products" class="tab-content">
+                <h2>Product Management</h2>
+                <button class="btn primary" onclick="showAddProductForm()">Add New Product</button>
+                <div id="addProductForm" style="display:none; margin-top:1rem;">
+                    <form class="form card" onsubmit="addProduct(event)">
+                        <label>Product Name</label>
+                        <input name="name" required>
+                        <label>Description</label>
+                        <textarea name="description" required></textarea>
+                        <label>Price (£)</label>
+                        <input name="price" type="number" step="0.01" required>
+                        <label>Image URL</label>
+                        <input name="image" required>
+                        <label>Initial Stock</label>
+                        <input name="quantity" type="number" required>
+                        <button type="submit" class="btn primary">Add Product</button>
+                        <button type="button" class="btn" onclick="hideAddProductForm()">Cancel</button>
+                    </form>
+                </div>
+                <div id="productsList" style="margin-top:1rem;"></div>
+            </div>
+
+            <!-- Suppliers Tab -->
+            <div id="suppliers" class="tab-content">
+                <h2>Supplier Management</h2>
+                <button class="btn primary" onclick="showAddSupplierForm()">Add New Supplier</button>
+                <div id="addSupplierForm" style="display:none; margin-top:1rem;">
+                    <form class="form card" onsubmit="addSupplier(event)">
+                        <label>Supplier Name</label>
+                        <input name="name" required>
+                        <label>Contact Email</label>
+                        <input name="email" type="email" required>
+                        <label>Phone</label>
+                        <input name="phone" required>
+                        <button type="submit" class="btn primary">Add Supplier</button>
+                        <button type="button" class="btn" onclick="hideAddSupplierForm()">Cancel</button>
+                    </form>
+                </div>
+                <div id="suppliersList" style="margin-top:1rem;"></div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content">
+                <h2>Order Management</h2>
+                <div id="ordersList"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="container">
+                <div class="grid" style="grid-template-columns:1.5fr 1fr 1fr;">
+                    <div>
+                        <strong>Baweed Groceries LTD - Admin</strong>
+                        <p class="small">Inventory Management System</p>
+                    </div>
+                    <div>
+                        <div class="small"><strong>Quick Actions</strong></div>
+                        <div class="small"><a href="#" onclick="showTab('inventory')">View Inventory</a></div>
+                        <div class="small"><a href="#" onclick="showTab('orders')">View Orders</a></div>
+                    </div>
+                    <div>
+                        <div class="small"><strong>System</strong></div>
+                        <div class="small">© 2025 Baweed Groceries LTD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

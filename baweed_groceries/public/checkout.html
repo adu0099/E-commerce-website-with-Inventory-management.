@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div><a href="index.html"><strong>Baweed Groceries</strong></a></div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="support.html">Support</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <div class="right">
+          <span class="user" id="navUser"></span>
+          <a class="btn" href="checkout.html">Checkout</a>
+        </div>
+      </div>
+    </header>
+    <div class="container" style="padding-top:1rem;">
+      <h1>Checkout</h1>
+      <div class="notice small">Per brief: No guest checkout. You must be signed in.</div>
+      <div class="grid" style="grid-template-columns:1.2fr 1fr;">
+        <div class="card">
+          <h3>Shipping Information</h3>
+          <form id="shippingForm" class="form">
+            <label>Full Name</label><input name="full_name" required>
+            <label>Email</label><input type="email" name="email" required>
+            <label>Address line 1</label><input name="address_line1" required>
+            <label>Address line 2</label><input name="address_line2">
+            <label>City</label><input name="city" required>
+            <label>Postcode</label><input name="postcode" required>
+            <label>Country</label><input name="country" required>
+            <button class="btn primary">Place Order</button>
+            <div id="orderMsg" class="small"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Your Cart</h3>
+          <div id="cartItems"></div>
+          <div><strong>Total: £<span id="cartTotal">0.00</span></strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="container">
+        <div class="grid" style="grid-template-columns:1.5fr 1fr 1fr;">
+          <div>
+            <strong>Baweed Groceries LTD</strong>
+            <p class="small">We accept Visa, MasterCard, Apple Pay.</p>
+            <p class="small">Contact: hello@baweed.local</p>
+          </div>
+          <div>
+            <div class="small"><strong>Pages</strong></div>
+            <div class="small"><a href="products.html">Products</a></div>
+            <div class="small"><a href="gallery.html">Gallery</a></div>
+            <div class="small"><a href="support.html">Support</a></div>
+          </div>
+          <div>
+            <div class="small"><strong>Legal</strong></div>
+            <div class="small">© 2025 Baweed Groceries LTD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
